@@ -1,0 +1,50 @@
+# cargo-deny configuration: run `cargo deny check` (CI does).
+# Licence policy: docs/architecture/licensing.md "Dependency licences".
+
+[graph]
+all-features = true
+# TODO(onboarding:04-platforms-toolchain): the target triples the project supports. Dependencies
+# of other platforms are in Cargo.lock but never built, so they are not audited.
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+# An advisory is ignored only by its ID, with its reason and ADR, after human review.
+ignore = []
+
+[licenses]
+version = 2
+# Permissive licences only (ADR-0001). Adding a licence here, copyleft especially, is a decision
+# for a human: raise it with the `flag-risk` skill and record it in an ADR.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    # A public-domain dedication.
+    "CC0-1.0",
+    # Permissive.
+    "BSL-1.0",
+]
+confidence-threshold = 0.93
+# The allowlist is policy, not a record of current dependencies.
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

@@ -1,0 +1,52 @@
+# The commit gate, plus the MSRV build and dependency policy.
+# See docs/architecture/tooling.md "Continuous integration".
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  gate:
+    name: Gate (pinned toolchain, ${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # TODO(onboarding:04-platforms-toolchain): the systems the project supports.
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # rust-toolchain.toml selects and installs the pinned toolchain with rustfmt and clippy.
+      - run: cargo xtask precommit
+      - run: cargo test --workspace --no-fail-fast
+      - run: python3 -I .claude/hooks/guard_git_commit.py --self-test
+        if: runner.os != 'Windows'
+
+  msrv:
+    name: MSRV (1.90, ${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # TODO(onboarding:04-platforms-toolchain): the systems, and the MSRV in the name and steps.
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install 1.90 --profile minimal
+      - run: cargo +1.90 test --workspace --no-fail-fast
+
+  deny:
+    name: Dependencies (cargo deny)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: cargo install cargo-deny --locked --version 0.20.2
+      - run: cargo deny check

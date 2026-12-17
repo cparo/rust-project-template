@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# TODO(onboarding:04-platforms-toolchain): the MSRV. 1.90 is the template's; CLAUDE.md
+# "Rust Edition and Toolchain" and the CI MSRV jobs name it too.
+rust-version = "1.90"
+# TODO(onboarding:03-licence): the project licence (ADR-0001).
+license = "MIT OR Apache-2.0"
+# TODO(onboarding:01-identity): the GitHub repository.
+repository = "https://github.com/OWNER/REPO"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+# CLAUDE.md "Error Handling": no `.unwrap()` or `.expect()` in library code or tests.
+unwrap_used = "warn"
+expect_used = "warn"

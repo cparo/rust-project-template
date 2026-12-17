@@ -1,0 +1,7 @@
+# The development toolchain, pinned exactly. Raising this pin does not raise the MSRV, which is
+# `rust-version` in the workspace Cargo.toml; CI builds on both.
+# TODO(onboarding:04-platforms-toolchain): confirm the pin, or raise it to the current stable.
+[toolchain]
+channel = "1.99.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"
