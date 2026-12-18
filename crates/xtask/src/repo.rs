@@ -1,4 +1,4 @@
-//! Locating the repository, walking its files, and reporting problems found in them.
+//! Locating the repository, walking its files, and reporting the problems found in them.
 
 use std::fmt;
 use std::fs;
