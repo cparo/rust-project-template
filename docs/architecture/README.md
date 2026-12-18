@@ -28,6 +28,9 @@ The principles every crate and module follows are in [Design Principles](princip
 
 <!-- BEGIN GENERATED INDEX: run `cargo xtask generate-architecture-index` -->
 
+- [Safety and Quality Checks](checks.md)
+  - [Mechanical checks](checks.md#mechanical-checks)
+  - [Agent-followed checks](checks.md#agent-followed-checks)
 - [Crates](crates.md)
   - [Crate map](crates.md#crate-map)
   - [Dependency rules](crates.md#dependency-rules)
@@ -53,5 +56,6 @@ The principles every crate and module follows are in [Design Principles](princip
   - [Onboarding issues](tooling.md#onboarding-issues)
   - [Commit gate](tooling.md#commit-gate)
   - [Continuous integration](tooling.md#continuous-integration)
+  - [Pull request checks](tooling.md#pull-request-checks)
 
 <!-- END GENERATED INDEX -->

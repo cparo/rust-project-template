@@ -31,3 +31,5 @@ deliberately separate from, the [architectural specs](../architecture/README.md)
 | [ADR-0005](0005-expired-or-royalty-free-patents-may-be-implemented.md) | Expired or royalty-free patents may be implemented; others need a licensing SDK or review | Accepted | [Patent policy](../architecture/patents.md#patent-policy) |
 | [ADR-0006](0006-release-licence-notices-are-generated-in-xtask.md) | Release licence notices are generated in xtask | Accepted | [Licence notices](../architecture/releases.md#licence-notices) |
 | [ADR-0007](0007-one-job-publishes-a-release-once-every-system-s.md) | One job publishes a release once every system's build passes | Accepted | [Publishing](../architecture/releases.md#publishing) |
+| [ADR-0008](0008-pull-request-descriptions-must-name-xtask-and.md) | Pull request descriptions must name xtask and existing-test changes | Accepted | [Pull request checks](../architecture/tooling.md#pull-request-checks) |
+| [ADR-0009](0009-the-checks-inventory-is-hand-written-with-its.md) | The checks inventory is hand-written, with its paths link-checked | Accepted | [Safety and Quality Checks](../architecture/checks.md#safety-and-quality-checks) |

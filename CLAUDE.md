@@ -88,14 +88,14 @@ Rules:
   reports a citation of a heading that is gone or in a different file. After adding or changing a
   heading, run `cargo xtask generate-architecture-index`.
 - **A pull request lists its docs impact** in its description: the architecture sections, ADRs,
-  user docs and guides it changes, and the GitHub issues it addresses, ticked off when done.
+  user docs and guides it changes, and the GitHub issues it addresses, ticked off when done. It
+  also names every changed xtask file and every modified or removed existing test
+  (`cargo xtask pr-check`; see `docs/architecture/tooling.md` "Pull request checks").
 
 ## Build & Test Commands
 - Build: `cargo build`
-- Test: `cargo test`
-- Test with output: `cargo test -- --nocapture`
-- Lint: `cargo clippy -- -D warnings`
-- Format: `cargo fmt`
+- Test: `cargo test` (with output: `cargo test -- --nocapture`)
+- Lint: `cargo clippy -- -D warnings`; format: `cargo fmt`
 - Check (fast, no codegen): `cargo check`
 - Audit dependencies: `cargo audit`
 - Regenerate the table of contents in `docs/architecture/README.md` after changing a heading under
@@ -113,6 +113,8 @@ Rules:
 - Documentation: `cargo doc --open`
 - List the onboarding placeholders left: `cargo xtask onboarding-status [--issue <slug>]`
 - File the onboarding issues on GitHub: `cargo xtask onboard [--dry-run]`
+- Check a pull request description before `gh pr create`:
+  `cargo xtask pr-check --base main --body-file <file>`
 
 ## Rust Edition and Toolchain
 - Edition: 2024 (always specify in Cargo.toml)

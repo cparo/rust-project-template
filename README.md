@@ -6,6 +6,7 @@
 * [Product Brief](docs/product/README.md)
 * [Architectural Overview](docs/architecture/README.md)
 * [Architectural Decision Records](docs/adrs/README.md)
+* [Safety and Quality Checks](docs/architecture/checks.md)
 * [Release Notes](docs/releases/)
 * [User Guide](docs/user/README.md)
 

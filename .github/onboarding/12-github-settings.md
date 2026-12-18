@@ -17,7 +17,8 @@ Some of the workflow lives in GitHub's settings rather than in files: the CI gat
 
 1. Protect `main`: require pull requests, and require every CI job in
    `.github/workflows/ci.yml` (the gate and MSRV jobs for each system, and
-   `Dependencies (cargo deny)`) to pass. Who may bypass it?
+   `Dependencies (cargo deny)`) and `PR description (xtask and test changes)` from
+   `.github/workflows/pr-description.yml` to pass. Who may bypass it?
 2. Turn on Dependabot alerts and security updates; `.github/dependabot.yml` already proposes
    action updates.
 3. Are sub-issues and issue dependencies available (they are used by these onboarding issues)?
