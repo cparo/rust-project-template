@@ -18,6 +18,7 @@ mod metadata;
 mod notices;
 mod onboard;
 mod onboarding;
+mod pr_check;
 mod project;
 mod repo;
 
@@ -47,6 +48,11 @@ Commands:
   install-hooks [--force]        Install the git pre-commit hook that runs precommit
   onboarding-status [--issue <slug>]
                                  List the onboarding markers left, by issue
+  pr-check --event <file> | --base <rev> --body-file <file>
+                                 Check that a pull request description names every changed
+                                 crates/xtask file and every existing test modified or removed.
+                                 --event reads a GitHub pull_request event (CI); --base compares
+                                 HEAD's commits since <rev> against a description in a file
   onboard [--dry-run]            File the onboarding issues of .github/onboarding/ on GitHub
                                  with `gh`; --dry-run prints them instead
 ";
@@ -137,6 +143,36 @@ fn run(args: Vec<String>) -> Result<ExitCode> {
             let files = repo::files(&root)?;
             print!("{}", onboarding::status(&root, &files, only)?);
             Ok(ExitCode::SUCCESS)
+        }
+        "pr-check" => {
+            let pr = match rest {
+                [flag, path] if flag == "--event" => pr_check::from_event(
+                    &std::fs::read_to_string(path)
+                        .with_context(|| format!("reading the event file {path}"))?,
+                )?,
+                [b, base, f, body] | [f, body, b, base] if b == "--base" && f == "--body-file" => {
+                    pr_check::PullRequest {
+                        base: base.clone(),
+                        head: "HEAD".into(),
+                        body: std::fs::read_to_string(body)
+                            .with_context(|| format!("reading the description {body}"))?,
+                    }
+                }
+                _ => bail!("pr-check takes --event <file>, or --base <rev> --body-file <file>"),
+            };
+            let problems = pr_check::check(&pr_check::Git { root: &root }, &pr)?;
+            for problem in &problems {
+                eprintln!("{problem}");
+            }
+            if problems.is_empty() {
+                println!("pr-check passed");
+            } else {
+                eprintln!(
+                    "pr-check failed: {} problem(s); see docs/architecture/tooling.md \"Pull request checks\"",
+                    problems.len()
+                );
+            }
+            Ok(exit_code(problems.is_empty()))
         }
         "onboard" => {
             let dry_run = match rest {

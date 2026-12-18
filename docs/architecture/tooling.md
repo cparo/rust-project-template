@@ -3,9 +3,9 @@
 ## Repository tasks (xtask)
 
 Repository maintenance tasks (documentation checks, ADR creation, the commit gate, hook
-installation, onboarding, building a [release](releases.md#release-artifacts) folder with `dist`,
-printing the workspace version with `version`) live in `crates/xtask` and run as
-`cargo xtask <command>`.
+installation, onboarding, [pull request checks](#pull-request-checks), building a
+[release](releases.md#release-artifacts) folder with `dist`, printing the workspace version with
+`version`) live in `crates/xtask` and run as `cargo xtask <command>`.
 
 `crates/xtask` must depend only on the standard library and `anyhow`
 ([ADR-0002](../adrs/0002-repository-tasks-are-built-in-house-on-std-and.md)).
@@ -60,3 +60,21 @@ needs a line there.
 Every action a workflow uses is pinned to a full commit SHA, with its release tag in a comment.
 Dependabot proposes updates to those pins, and to nothing else
 ([ADR-0004](../adrs/0004-github-actions-are-pinned-to-commit-shas-and.md)).
+
+## Pull request checks
+
+A pull request's description must name, under a `## xtask changes` heading, every file under
+`crates/xtask/` that it adds, modifies, deletes or renames (old and new paths). Under a
+`## Test changes` heading it must name every existing test file it changes:
+
+- a file in a `tests/` directory that it modifies, deletes or renames (by its old path);
+- a `.rs` file where it deletes or changes a line at or below the first line starting
+  `#[cfg(test)]` in the base version, or deletes the whole file. Inserted lines do not count.
+
+A section is needed only when it has something to name. HTML comments in the description count
+for nothing. `cargo xtask pr-check` applies the rule: `--event <file>` in CI, or
+`--base <rev> --body-file <file>` locally, against `HEAD`'s commits. The
+`.github/workflows/pr-description.yml` job runs it on every pull request event, including edits
+to the description; it reads the description only from the event file, never through a workflow
+expression, and runs on `pull_request` with a read-only token
+([ADR-0008](../adrs/0008-pull-request-descriptions-must-name-xtask-and.md)).

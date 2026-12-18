@@ -1,0 +1,29 @@
+# The pull request description names changed xtask files and modified or removed tests.
+# See docs/architecture/tooling.md "Pull request checks".
+#
+# The description is untrusted input: it is read by xtask from the event file, never through a
+# workflow expression, and this workflow must stay on `pull_request` (not `pull_request_target`)
+# with a read-only token (ADR-0008).
+name: PR description
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  pr-description:
+    name: PR description (xtask and test changes)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # pr-check diffs the pull request's head against its merge base.
+          fetch-depth: 0
+          persist-credentials: false
+      - run: cargo xtask pr-check --event "$GITHUB_EVENT_PATH"
