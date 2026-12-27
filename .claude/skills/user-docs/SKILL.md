@@ -39,8 +39,8 @@ is built.
    (`crates/xtask/src/budget.rs`). When one would pass that, move a topic to
    `docs/user/<topic>.md` and leave a short paragraph and a link in its place; never raise the
    limit. Sweep for links to a moved heading.
-8. **Check.** Compare each table value with its source in the code once more, and ask the user to
-   look over the rendered page on GitHub.
+8. **Check.** Compare with the code any value you did not read from it in this session (such as
+   one already on the page), and ask the user to look over the rendered page on GitHub.
 
 ## Skeletons
 

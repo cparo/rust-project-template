@@ -41,10 +41,10 @@ check that catches part of it, if any.
 
 | Check | Where | Trigger | Deterministic | Backstop |
 |---|---|---|---|---|
-| Stop and ask before a risky change (dependency, patent, security, personal data, platform boundary, persisted format) | [CLAUDE.md](../../CLAUDE.md#when-to-stop-and-ask-a-human), [flag-risk](../../.claude/skills/flag-risk/SKILL.md) | Agent | No | Licences and sources (`deny`); platform boundary (crate rules) |
-| Buy/build decision and an ADR for every new dependency | [CLAUDE.md](../../CLAUDE.md#dependency-policy), [new-adr](../../.claude/skills/new-adr/SKILL.md) | Agent | No | None |
+| Stop and ask before a risky change the developer has not already named (third-party crate, patent, security, personal data, platform boundary, persisted format, messaging people, release, shared settings); [rule](tooling.md#agent-approval-gates) | [CLAUDE.md](../../CLAUDE.md#when-to-stop-and-ask-a-human), [flag-risk](../../.claude/skills/flag-risk/SKILL.md) | Agent | No | Licences and sources (`deny`); platform boundary (crate rules) |
+| Buy/build decision and an ADR for every third-party crate added, upgraded or replaced, except those pre-approved | [CLAUDE.md](../../CLAUDE.md#dependency-policy), [new-adr](../../.claude/skills/new-adr/SKILL.md) | Agent | No | None |
 | Exact pins for binaries, caret for libraries | [CLAUDE.md](../../CLAUDE.md#dependency-policy) | Agent | No | Wildcards only (`deny`) |
-| Design decisions recorded as ADRs; ADRs append-only; architecture states rules only | [CLAUDE.md](../../CLAUDE.md#documentation-boundaries) | Agent | No | ADR structure (`adr.rs`) |
+| Design decisions that constrain later work or reject a real alternative recorded as ADRs; ADRs append-only; architecture states rules only | [CLAUDE.md](../../CLAUDE.md#documentation-boundaries) | Agent | No | ADR structure (`adr.rs`) |
 | Patent research before an in-house algorithm | [patent-research](../../.claude/skills/patent-research/SKILL.md), [patents.md](patents.md#patent-policy) | Agent; human fallback for statuses it cannot read | No | None |
 | A migration for a breaking change to anything released | [CLAUDE.md](../../CLAUDE.md#breaking-changes) | Agent | No | None |
 | Changes go to `main` through a pull request that the agent opens and a person merges | [CLAUDE.md](../../CLAUDE.md#finishing-a-change); [rule](tooling.md#agent-pull-requests) | Agent | No | None in the repository; branch rules on GitHub, if set |

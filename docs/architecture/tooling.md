@@ -79,6 +79,13 @@ to the description; it reads the description only from the event file, never thr
 expression, and runs on `pull_request` with a read-only token
 ([ADR-0008](../adrs/0008-pull-request-descriptions-must-name-xtask-and.md)).
 
+## Agent approval gates
+
+A coding agent must have a person's approval before an action listed in CLAUDE.md "When to Stop and
+Ask a Human". A developer's request or approved plan that names the specific action is that
+approval, and covers nothing it does not name
+([ADR-0013](../adrs/0013-a-request-that-names-a-gated-action-is-its.md)).
+
 ## Agent pull requests
 
 A coding agent that finishes a plan or prompt changing the repository commits the change to a branch

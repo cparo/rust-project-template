@@ -9,8 +9,9 @@ An ADR records *why*; the architecture section it links records the resulting *r
 ("Documentation Boundaries") says which belongs where. Finish every step: a record with only half
 its parts is worse than none.
 
-0. **Branch from the latest `main`.** ADR numbers are assigned per branch, so two open ADR PRs
-   collide. If one is still open, stack on its branch instead.
+0. **Stay on the branch of the change the decision belongs to**, so the record ships with it.
+   Branch from the latest `main` only when no such branch exists. ADR numbers are assigned per
+   branch, so two open ADR PRs collide: when starting a branch while one is open, stack on it.
 1. **Name who decided.** A human's name, `agent, ratified by <name>` once a human has approved
    it, or `agent, unratified`. The answer to a `flag-risk` question is the human's decision.
 2. **Find the section.** Pick the `docs/architecture/<file>.md` heading the decision's rule belongs
