@@ -1,7 +1,9 @@
 # Patent status of <technique>
 
-Research note, <YYYY-MM-DD>. This is not legal advice. It records what primary sources show, so a
-reviewer can check it.
+Research note, <YYYY-MM-DD>. This is not legal advice and does not replace the judgment of legal
+counsel. It was made by a demonstration workflow and records what public sources show, so a
+reviewer can check it. Legal statuses come from Google Patents, whose status is Google's own
+estimate and not a legal conclusion.
 
 ## Planned design
 
@@ -19,14 +21,15 @@ can be compared against it element by element.>
 
 ## Candidates
 
-Patents that might cover an element of the design and might still be in force. Status is filled
-in by a human from Google Patents or USPTO Patent Center.
+Patents that might cover an element of the design and might still be in force. Status is read
+from Google Patents by the agent; a human fills in any row where that lookup failed.
 
-| # | Patent | Assignee | Priority / filing | Est. term end | Element it may touch | Link | Status |
-|---|---|---|---|---|---|---|---|
+| # | Patent | Assignee | Priority / filing | Est. term end | Element it may touch | Link | Status | Checked |
+|---|---|---|---|---|---|---|---|---|
 
 Status values: **In force**, **Lapsed (fees)**, **Expired (term)**, **Abandoned**, **Invalidated**,
-**Not found**. Record who checked and when, under the table.
+**Not found**. **Checked** names who settled the status and when ("agent (Google Patents),
+<date>" or a person's name and date), or, while Status is blank, why the lookup failed.
 
 Expired by term (filing date + 20 years, plus any printed term adjustment, is in the past), listed
 for completeness and needing no check:

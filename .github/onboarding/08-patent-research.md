@@ -8,7 +8,10 @@ blocked_by: 06-domain-constraints
 
 The template carries a patent policy (ADR-0005, `docs/adrs/0005-expired-or-royalty-free-patents-may-be-implemented.md`),
 the `patent-research` skill, and its `patent-candidates` and `patent-claims` agents. They suit a
-project that implements codecs or published algorithms in-house; others may not need them.
+project that implements codecs or published algorithms in-house; others may not need them. They
+are a demonstration, not a substitute for legal counsel: the agent reads legal status from Google
+Patents (ADR-0010), and a project that needs legal-grade evidence should swap in a licensed
+patent-search or legal-status API, recorded in a new ADR.
 
 ## What it owns
 
