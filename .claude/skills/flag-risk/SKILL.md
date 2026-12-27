@@ -1,6 +1,6 @@
 ---
 name: flag-risk
-description: Stop and put a risky decision to a human before acting. Use when about to do anything CLAUDE.md "When to Stop and Ask a Human" lists, such as a Cargo.lock change, patent-exposed codec, security trade-off, personal data, platform code outside its boundary, or persisted-format change.
+description: Stop and put a risky decision to a human before acting. Use when about to do anything CLAUDE.md "When to Stop and Ask a Human" lists, such as a new or upgraded third-party crate, patent-exposed codec, security trade-off, personal data, platform code outside its boundary, or persisted-format change, unless the developer already named that action.
 ---
 
 # Flag a risk

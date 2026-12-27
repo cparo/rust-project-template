@@ -19,10 +19,10 @@ its markers are gone and what replaced them is true for this project.
 4. **Ask which way to work**, unless the request already said:
    - **Discuss:** you ask, the developer answers, you write.
    - **By hand:** the developer edits the files, then tells you it is done.
-5. **Discuss mode.** Ask the issue's questions one at a time, as the `grilling` skill does: each
-   with your recommended answer and why, drawn from the product brief and earlier answers.
-   Challenge vague answers. After each answer, write it into the files that own it and remove
-   that marker. Do not batch the questions into one message.
+5. **Discuss mode.** Ask the issue's questions one at a time, each with your recommended
+   answer and why, drawn from the product brief and earlier answers. Challenge vague answers. After
+   each answer, write it into the files that own it and remove that marker. Do not batch the
+   questions into one message.
 6. **By-hand mode.** Show the files and markers from step 3, and wait. When the developer says
    it is done, review the edits against the issue's questions: anything missing, contradictory,
    or that still reads as the template's. Put what you find to them, and fix what they agree to.
