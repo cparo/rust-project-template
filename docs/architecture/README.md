@@ -58,5 +58,6 @@ The principles every crate and module follows are in [Design Principles](princip
   - [Commit gate](tooling.md#commit-gate)
   - [Continuous integration](tooling.md#continuous-integration)
   - [Pull request checks](tooling.md#pull-request-checks)
+  - [Agent pull requests](tooling.md#agent-pull-requests)
 
 <!-- END GENERATED INDEX -->
