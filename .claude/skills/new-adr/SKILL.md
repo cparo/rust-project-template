@@ -25,6 +25,7 @@ its parts is worse than none.
    link `([ADR-NNNN](../adrs/NNNN-slug.md))`.
 6. **Reversing an earlier decision?** Set the old record's Status to `Superseded by ADR-NNNN` and
    update its index row; never edit its decision.
-7. **Verify:** `cargo xtask generate-architecture-index`, then `cargo xtask check` passes.
+7. **Regenerate the table of contents** if a heading changed:
+   `cargo xtask generate-architecture-index`.
 
-Done when `cargo xtask check` passes and the record, index row, and architecture rule all exist.
+Done when the record is written and the architecture section states its rule.

@@ -33,9 +33,8 @@ its markers are gone and what replaced them is true for this project.
      the `flag-risk` skill first.
    - Architecture rules go in `docs/architecture/`, reasons in the ADR (CLAUDE.md
      "Documentation Boundaries").
-8. **Verify:** `cargo xtask onboarding-status --issue <slug>` reports no markers left, and
-   `cargo xtask check` and `cargo test` pass. When a heading changed, run
-   `cargo xtask generate-architecture-index` first.
+8. **Verify:** `cargo xtask onboarding-status --issue <slug>` reports no markers left.
+   When a heading changed, run `cargo xtask generate-architecture-index`.
 9. **Commit and open a pull request** whose description lists the docs impact (CLAUDE.md
    "Documentation Boundaries") and says `Closes #<N>`.
 

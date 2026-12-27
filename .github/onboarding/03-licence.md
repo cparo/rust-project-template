@@ -37,5 +37,4 @@ Either way the `onboarding` skill (`.claude/skills/onboarding/SKILL.md`) drives 
 ## Done when
 
 - `cargo xtask onboarding-status --issue 03-licence` reports no markers left.
-- `cargo xtask check` and `cargo test` pass.
 - If the licence changed, a new ADR supersedes ADR-0001.

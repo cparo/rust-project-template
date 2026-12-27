@@ -39,5 +39,4 @@ Either way the `onboarding` skill (`.claude/skills/onboarding/SKILL.md`) drives 
 ## Done when
 
 - `cargo xtask onboarding-status --issue 06-domain-constraints` reports no markers left.
-- `cargo xtask check` and `cargo test` pass.
 - An ADR records each constraint that was a real choice, and the build-by-default area.

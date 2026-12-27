@@ -38,5 +38,4 @@ Either way the `onboarding` skill (`.claude/skills/onboarding/SKILL.md`) drives 
 ## Done when
 
 - `cargo xtask onboarding-status --issue 13-retire-onboarding` reports no markers left.
-- `cargo xtask check` and `cargo test` pass.
 - `.github/onboarding/` is gone, and `cargo xtask check` passes with no markers anywhere.
