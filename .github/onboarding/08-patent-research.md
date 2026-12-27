@@ -42,5 +42,4 @@ Either way the `onboarding` skill (`.claude/skills/onboarding/SKILL.md`) drives 
 ## Done when
 
 - `cargo xtask onboarding-status --issue 08-patent-research` reports no markers left.
-- `cargo xtask check` and `cargo test` pass.
 - If removed, a new ADR supersedes ADR-0005.

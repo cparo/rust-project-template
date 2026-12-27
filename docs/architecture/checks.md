@@ -53,6 +53,17 @@ check that catches part of it, if any.
 | No wildcard imports; test naming; trait-object mocks; test layout | [CLAUDE.md](../../CLAUDE.md#testing) | Agent | No | None |
 | 80% coverage on library crates | [CLAUDE.md](../../CLAUDE.md#testing) | Agent | No | None |
 | `cargo audit` before a release | [CLAUDE.md](../../CLAUDE.md#dependency-policy) | Agent | No | Advisories (`deny`) |
-| `cargo test` before committing | [CLAUDE.md](../../CLAUDE.md#when-to-use-each-command) | Agent | No | CI `gate` |
-| A comment on every `allow(clippy::…)` | [CLAUDE.md](../../CLAUDE.md#clippy-policy) | Agent | No | None |
+| `cargo test` before committing | [CLAUDE.md](../../CLAUDE.md#build--test-commands) | Agent | No | CI `gate` |
+| A comment on every `allow(clippy::…)` | [CLAUDE.md](../../CLAUDE.md#code-style) | Agent | No | None |
 | Onboarding and user-guide procedures | [onboarding](../../.claude/skills/onboarding/SKILL.md), [user-docs](../../.claude/skills/user-docs/SKILL.md) | Agent | No | Marker syntax (`onboarding.rs`) |
+
+## Instructions that overlap a check
+
+An instruction to an agent, in CLAUDE.md, a skill, an agent guide or an onboarding issue, must not
+only repeat a mechanical check or tell the agent to run one that runs anyway. An instruction that
+overlaps a mechanical check may stay when it does at least one of these
+([ADR-0011](../adrs/0011-agent-instructions-do-not-repeat-what-mechanical.md)):
+
+- helps the agent write output that passes the check;
+- says how to fix what the check reports;
+- informs human review.

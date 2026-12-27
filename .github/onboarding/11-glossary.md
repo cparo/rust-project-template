@@ -34,5 +34,4 @@ Either way the `onboarding` skill (`.claude/skills/onboarding/SKILL.md`) drives 
 ## Done when
 
 - `cargo xtask onboarding-status --issue 11-glossary` reports no markers left.
-- `cargo xtask check` and `cargo test` pass.
 - `GLOSSARY.md` exists, or the issue is closed as not needed yet.

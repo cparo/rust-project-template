@@ -31,6 +31,7 @@ The principles every crate and module follows are in [Design Principles](princip
 - [Safety and Quality Checks](checks.md)
   - [Mechanical checks](checks.md#mechanical-checks)
   - [Agent-followed checks](checks.md#agent-followed-checks)
+  - [Instructions that overlap a check](checks.md#instructions-that-overlap-a-check)
 - [Crates](crates.md)
   - [Crate map](crates.md#crate-map)
   - [Dependency rules](crates.md#dependency-rules)

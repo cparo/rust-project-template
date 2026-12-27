@@ -68,8 +68,7 @@ file hits its budget, split it by topic; do not raise the limit to fit more in.
 
 Rules:
 
-- **When you make a design decision, write a new ADR** at `docs/adrs/NNNN-slug.md` from
-  `docs/adrs/0000-template.md`, add it to the index in `docs/adrs/README.md`, and add its *result* —
+- **When you make a design decision, record it with the `new-adr` skill**, and add its *result* —
   not its reasoning — to the appropriate section file under `docs/architecture/`, linking the
   record.
 - **The architecture documents state rules, never arguments for them.** If a sentence you are about
@@ -93,24 +92,17 @@ Rules:
   (`cargo xtask pr-check`; see `docs/architecture/tooling.md` "Pull request checks").
 
 ## Build & Test Commands
-- Build: `cargo build`
-- Test: `cargo test` (with output: `cargo test -- --nocapture`)
-- Lint: `cargo clippy -- -D warnings`; format: `cargo fmt`
-- Check (fast, no codegen): `cargo check`
-- Audit dependencies: `cargo audit`
-- Regenerate the table of contents in `docs/architecture/README.md` after changing a heading under
-  `docs/architecture/`:
-  `cargo xtask generate-architecture-index`
+- Test before committing (the commit gate does not run the tests): `cargo test` (with output:
+  `cargo test -- --nocapture`)
+- Format (the commit gate only checks it): `cargo fmt`
 - Create an ADR (the `new-adr` skill's mechanical step): `cargo xtask new-adr`
 - Build and zip the release folder for this system, under `target/dist/`:
   `cargo xtask dist --zip`
 - Check docs and crate rules (line budgets, `docs/architecture/` heading citations, ADR index,
   onboarding markers, crate tiers and dependencies): `cargo xtask check`
-- Commit gate (that check, then `cargo fmt --check`, then clippy): `cargo xtask precommit` — run
-  automatically by the `pre-commit` git hook. Install the hooks once per clone with
-  `cargo xtask install-hooks`; a Claude Code hook blocks commits until they are installed, and
-  blocks `--no-verify`. Never bypass the hooks.
-- Documentation: `cargo doc --open`
+- Commit gate (that check, then `cargo fmt --check`, then clippy with warnings as errors), run by
+  the `pre-commit` git hook: `cargo xtask precommit`. Install the hooks once per clone with
+  `cargo xtask install-hooks`. Never bypass them.
 - List the onboarding placeholders left: `cargo xtask onboarding-status [--issue <slug>]`
 - File the onboarding issues on GitHub: `cargo xtask onboard [--dry-run]`
 - Check a pull request description before `gh pr create`:
@@ -124,26 +116,21 @@ Rules:
   the pinned toolchain
 - Development toolchain: a recent stable release, pinned exactly in `rust-toolchain.toml`. Raising
   the pin does not raise the MSRV
-- Do NOT use nightly features
 
 ## Error Handling
 - Libraries: use `thiserror` — derive `Error` for all custom error types
 - Applications/binaries: use `anyhow` — propagate with `?`, add context with `.context()`
 - Never use `.unwrap()` or `.expect()` in library code
-- `.expect()` is acceptable in binary main() for setup failures (file not found, etc.)
+- No `.unwrap()` or `.expect()` in binaries either, `main()` included: use `anyhow` and `.context()`
 - Never use `.unwrap()` in tests — return `Result<(), Box<dyn Error>>` and use `?`
 - Propagate errors with `?` unless there is a documented reason to handle locally
-
-## Clippy Policy
-- Treat all warnings as errors: `cargo clippy -- -D warnings`
-- Run clippy before committing, not just before merging
-- Do not use `#[allow(clippy::...)]` without a comment explaining why
 
 ## Code Style
 - All public items (structs, enums, functions, traits, modules) must have doc comments (`///`)
 - Private items: doc comments are encouraged but not required
 - Prefer explicit type annotations on public function signatures
 - Do not use wildcard imports (`use foo::*`) except in test modules
+- Do not use `#[allow(clippy::...)]` without a comment explaining why
 
 ## Dependency Policy
 - Every dependency is an explicit buy/build choice. Before adding a crate (any `Cargo.lock`
@@ -171,7 +158,6 @@ Rules:
 - Unit tests: `#[cfg(test)]` module at the bottom of each file
 - Integration tests: `tests/` directory
 - Test naming: `test_<function_name>_<scenario>` pattern
-- Use `cargo test -- --nocapture` when debugging output
 - Mock external dependencies using trait objects, not concrete types
 - Aim for 80%+ coverage on library crates; focus on edge cases not happy paths
 
@@ -192,13 +178,6 @@ section if there are none. -->
 - `src/error.rs` — all custom error types
 - `src/types.rs` — shared types and newtypes
 - Keep modules focused: one concern per file, not one per type
-
-## When to Use Each Command
-- `cargo check` — fastest feedback during iteration, catches type errors and borrow checker issues
-- `cargo build` — full build, use before testing or running
-- `cargo clippy -- -D warnings` — run after any code change before committing
-- `cargo test` — after all code changes; use `-- --nocapture` when debugging test output
-- `cargo fmt` — before every commit; enforced in CI
 
 ## Agent skills
 

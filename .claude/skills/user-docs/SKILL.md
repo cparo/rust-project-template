@@ -39,8 +39,8 @@ is built.
    (`crates/xtask/src/budget.rs`). When one would pass that, move a topic to
    `docs/user/<topic>.md` and leave a short paragraph and a link in its place; never raise the
    limit. Sweep for links to a moved heading.
-8. **Check.** Run `cargo xtask check`. Then compare each table value with its source in the code
-   once more, and ask the user to look over the rendered page on GitHub.
+8. **Check.** Compare each table value with its source in the code once more, and ask the user to
+   look over the rendered page on GitHub.
 
 ## Skeletons
 
@@ -70,5 +70,5 @@ Writes your work to a file.
 - **Open when done** (default off) — opens the file once it is written.
 ```
 
-Done when every control the component shows is listed with its range and default from the code,
-`cargo xtask check` passes, and the user has been asked to review the rendered page.
+Done when every control the component shows is listed with its range and default from the code, and
+the user has been asked to review the rendered page.
