@@ -78,3 +78,11 @@ for nothing. `cargo xtask pr-check` applies the rule: `--event <file>` in CI, or
 to the description; it reads the description only from the event file, never through a workflow
 expression, and runs on `pull_request` with a read-only token
 ([ADR-0008](../adrs/0008-pull-request-descriptions-must-name-xtask-and.md)).
+
+## Agent pull requests
+
+A coding agent that finishes a plan or prompt changing the repository commits the change to a branch
+and opens a pull request, unless told otherwise. It does not merge, approve or enable auto-merge, and
+does not follow the pull request's CI results or merge state unless asked. A person reviews and
+merges every pull request
+([ADR-0012](../adrs/0012-coding-agents-open-a-pull-request-when-done-and-a.md)).

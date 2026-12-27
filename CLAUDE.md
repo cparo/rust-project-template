@@ -45,6 +45,19 @@ when you are about to:
 keep the tags in step with the `flag-risk` skill -->
 
 
+## Finishing a Change
+
+When a plan or a prompt that changes the repository is done, commit and open a pull request without
+asking first, unless the plan or prompt says otherwise.
+
+- Work on a branch from the latest `main`, never on `main` itself. Commit only your own changes. A
+  follow-up to an open pull request goes on its branch; update the description to match.
+- A person reviews and merges. Do not merge, approve, or turn on auto-merge.
+- Do not check or wait for the pull request's CI results or its merge, unless asked.
+- End with the pull request's link and an offer to switch to `main` and pull once it is merged. When
+  the developer accepts or says it is merged, run `git switch main` and `git pull --ff-only`; if
+  uncommitted changes are in the way, say so and leave them alone.
+
 ## Breaking Changes
 
 A breaking change (a persisted format, parameter names, saved settings, behaviour) ships without a

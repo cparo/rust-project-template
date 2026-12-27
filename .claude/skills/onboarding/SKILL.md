@@ -38,8 +38,7 @@ its markers are gone and what replaced them is true for this project.
 9. **Commit and open a pull request** whose description lists the docs impact (CLAUDE.md
    "Documentation Boundaries") and says `Closes #<N>`.
 
-Done when the pull request is open, its checks pass, and the developer has been asked to review
-it.
+Done when the pull request is open and the developer has been asked to review it.
 
 ## Notes
 
